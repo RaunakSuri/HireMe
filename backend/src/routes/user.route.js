@@ -2,7 +2,8 @@ import express from "express";
 import {
   register,
   login,
-  updatedProfile,
+  logout,
+  updateProfile,
 } from "../controllers/user.controller.js";
 import { isAuthenticated } from "../middlewares/isAuthenticated.middleware.js";
 
@@ -10,6 +11,7 @@ const userRouter = express.Router();
 
 userRouter.post("/register", register);
 userRouter.post("/login", login);
-userRouter.post("/profile/update", isAuthenticated, updatedProfile);
+userRouter.get("/logout", logout);
+userRouter.post("/profile/update", isAuthenticated, updateProfile);
 
 export { userRouter };
