@@ -38,13 +38,14 @@ const postJob = async (req, res) => {
       salary: Number(salary),
       location,
       jobType,
-      experienceLevel: experience,
+      experience: experience,
       position,
       company: companyId,
       created_by: userId,
     });
     return res.status(201).json({
       message: "Job Created Successfully",
+      job,
       success: true,
     });
   } catch (error) {
@@ -58,14 +59,18 @@ const postJob = async (req, res) => {
 //These can be used by any user
 const getAllJobs = async (req, res) => {
   try {
-    const key = req.query.keyword || "";
+    const keyword = req.query.keyword || "";
     const query = {
       $or: [
         { title: { $regex: keyword, $options: "i" } },
         { description: { $regex: keyword, $options: "i" } },
       ],
     };
-    const jobs = await Job.find(query);
+    const jobs = await Job.find(query)
+      .populate({
+        path: "company",
+      })
+      .sort({ createdAt: -1 });
     if (!jobs) {
       return res.status(404).json({
         message: "Jobs Not Found",
@@ -88,7 +93,11 @@ const getAllJobs = async (req, res) => {
 const getJobById = async (req, res) => {
   try {
     const jobId = req.params.id;
-    const job = await Job.find(jobId);
+    const job = await Job.findById(jobId)
+      .populate({
+        path: "company",
+      })
+      .sort({ createdAt: -1 });
     if (!job) {
       return res.status(400).json({
         message: "Job Not Exists",
@@ -112,7 +121,11 @@ const getJobById = async (req, res) => {
 const getAdminJobs = async (req, res) => {
   try {
     const adminId = req.id;
-    const jobs = await Job.find({ created_by: adminId });
+    const jobs = await Job.find({ created_by: adminId })
+      .populate({
+        path: "company",
+      })
+      .sort({ createdAt: -1 });
     if (!jobs) {
       return res.status(400).json({
         message: "Jobs Not Found",
@@ -121,6 +134,7 @@ const getAdminJobs = async (req, res) => {
     }
     return res.status(200).json({
       message: "Jobs Found Successfully",
+      jobs,
       success: true,
     });
   } catch (error) {

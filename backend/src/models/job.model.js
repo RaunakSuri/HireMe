@@ -23,11 +23,11 @@ const jobSchema = new mongoose.Schema(
       required: true,
     },
     location: {
-      type: Number,
+      type: String,
       required: true,
     },
     jobType: {
-      type: Number,
+      type: String,
       required: true,
     },
     position: {
