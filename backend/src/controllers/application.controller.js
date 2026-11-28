@@ -33,7 +33,7 @@ const applyJob = async (req, res) => {
       applicant: userId,
     });
     job.applications.push(application);
-    job.save();
+    await job.save();
     return res.status(200).json({
       message: "Job Application Created Successfully",
       success: true,
@@ -49,8 +49,8 @@ const applyJob = async (req, res) => {
 const getAppliedJobs = async (req, res) => {
   try {
     const userId = req.id;
-    const application = (await Application.find({ applicant: userId }))
-      .toSorted({ createdAt: -1 })
+    const application = await Application.find({ applicant: userId })
+      .sort({ createdAt: -1 })
       .populate({
         path: "job",
         options: { sort: { createdAt: -1 } },
@@ -58,7 +58,7 @@ const getAppliedJobs = async (req, res) => {
           path: "company",
         },
       });
-    if (!application) {
+    if (!application || application.length === 0) {
       return res.status(404).json({
         message: "Applications Do Not Exist",
         success: false,
@@ -139,3 +139,5 @@ const updateStatus = async (req, res) => {
     });
   }
 };
+
+export { applyJob, getAppliedJobs, getApplicants, updateStatus };
