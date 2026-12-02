@@ -1,10 +1,17 @@
 import { User } from "../models/user.model.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import cloudinary from "../db/cloudinary.js";
+import getDataUri from "../utils/datauri.js";
 
 const register = async (req, res) => {
   try {
     const { fullname, email, phoneNumber, password, role } = req.body;
+
+    const file = req.file;
+    const fileUri = getDataUri(file);
+    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+
     if (!fullname || !email || !phoneNumber || !password || !role) {
       return res.status(400).json({
         message: "All Details are Required",
@@ -25,6 +32,9 @@ const register = async (req, res) => {
       phoneNumber,
       password: hashedPassword,
       role,
+      profile: {
+        profilePhoto: cloudResponse.secure_url,
+      },
     });
     return res.status(200).json({
       message: "User Registered Successfully",
@@ -118,9 +128,11 @@ const logout = async (req, res) => {
 const updateProfile = async (req, res) => {
   try {
     let { fullname, email, phoneNumber, bio, skills } = req.body;
-    const file = req.file;
 
     // Cloudinary will be Used
+    const file = req.file;
+    const fileUri = getDataUri(file);
+    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
 
     let skillsArray;
     if (skills) {
@@ -143,6 +155,10 @@ const updateProfile = async (req, res) => {
     if (skills) user.profile.skills = skillsArray;
 
     // Now the Resume of Applicant will be uploaded
+    if (cloudResponse) {
+      user.profile.resume = cloudResponse.secure_url;
+      user.profile.resumeOrignalName = file.OrignalName;
+    }
 
     user.save();
     user = {

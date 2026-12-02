@@ -12,8 +12,8 @@ import { useSelector } from "react-redux";
 const Profile = () => {
   const [open, setOpen] = useState(false);
   const isResume = true;
-  const {user} = useSelector(store=>store.authSlice)
-  
+  const { user } = useSelector((store) => store.authSlice);
+
   return (
     <div>
       <Navbar />
@@ -28,9 +28,7 @@ const Profile = () => {
             </Avatar>
             <div>
               <h1 className="font-medium text-xl">{user?.fullname}</h1>
-              <p>
-                {user?.profile?.bio}
-              </p>
+              <p>{user?.profile?.bio}</p>
             </div>
           </div>
           <Button
@@ -68,10 +66,10 @@ const Profile = () => {
           {isResume ? (
             <a
               target="blank"
-              href=""
+              href={user?.profile?.resuume}
               className="text-blue-500 w-full hover:underline cursor-pointer"
             >
-              Resume
+              {user?.profile?.resumeOrignalName}
             </a>
           ) : (
             <span>NA</span>
