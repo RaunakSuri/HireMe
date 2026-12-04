@@ -96,6 +96,7 @@ const getJobById = async (req, res) => {
     const job = await Job.findById(jobId)
       .populate({
         path: "company",
+        path: "applications",
       })
       .sort({ createdAt: -1 });
     if (!job) {
