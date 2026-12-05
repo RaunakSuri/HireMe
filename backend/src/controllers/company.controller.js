@@ -51,7 +51,7 @@ const getCompany = async (req, res) => {
       success: true,
     });
   } catch (error) {
-    return res.status(200).json({
+    return res.status(400).json({
       message: error.message,
       success: false,
     });
@@ -72,7 +72,7 @@ const getCompanyById = async (req, res) => {
     return res.status(200).json({
       message: "Company Found Successfully",
       company,
-      success: false,
+      success: true,
     });
   } catch (error) {
     return res.status(400).json({

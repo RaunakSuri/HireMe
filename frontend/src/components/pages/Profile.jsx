@@ -11,8 +11,8 @@ import { useSelector } from "react-redux";
 
 const Profile = () => {
   const [open, setOpen] = useState(false);
-  const isResume = true;
   const { user } = useSelector((store) => store.authSlice);
+  const isResume = Boolean(user?.profile?.resume);
 
   return (
     <div>
@@ -52,8 +52,8 @@ const Profile = () => {
         <div className="my-5">
           <h1>Skills</h1>
           <div className="flex items-center gap-1">
-            {user?.profile?.skills.length != 0 ? (
-              user?.profile?.skills.map((item, index) => (
+            {user?.profile?.skills?.length > 0 ? (
+              user.profile.skills.map((item, index) => (
                 <Badge key={index}>{item}</Badge>
               ))
             ) : (
@@ -65,8 +65,9 @@ const Profile = () => {
           <Label className="text-md font-bold">Resume</Label>
           {isResume ? (
             <a
-              target="blank"
-              href={user?.profile?.resuume}
+              target="_blank"
+              rel="noreferrer"
+              href={user?.profile?.resume}
               className="text-blue-500 w-full hover:underline cursor-pointer"
             >
               {user?.profile?.resumeOrignalName}

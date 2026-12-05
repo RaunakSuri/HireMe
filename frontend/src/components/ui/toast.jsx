@@ -6,6 +6,14 @@ import { Button } from "@/components/ui/button"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const toast = ToastPrimitive.createToastManager()
+toast.success = (title, options = {}) =>
+  toast.add({ title, type: "success", ...options })
+toast.error = (title, options = {}) =>
+  toast.add({ title, type: "error", ...options })
+toast.info = (title, options = {}) =>
+  toast.add({ title, type: "info", ...options })
+toast.warning = (title, options = {}) =>
+  toast.add({ title, type: "warning", ...options })
 
 function ToastProvider({
   ...props

@@ -10,7 +10,7 @@ import { isAuthenticated } from "../middlewares/isAuthenticated.middleware.js";
 const jobRouter = express.Router();
 
 jobRouter.post("/post", isAuthenticated, postJob);
-jobRouter.get("/get", isAuthenticated, getAllJobs);
+jobRouter.get("/get", getAllJobs);
 jobRouter.get("/get/:id", isAuthenticated, getJobById);
 jobRouter.get("/getAdminJobs", isAuthenticated, getAdminJobs);
 

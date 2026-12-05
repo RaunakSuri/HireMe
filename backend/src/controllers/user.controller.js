@@ -8,10 +8,6 @@ const register = async (req, res) => {
   try {
     const { fullname, email, phoneNumber, password, role } = req.body;
 
-    const file = req.file;
-    const fileUri = getDataUri(file);
-    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
-
     if (!fullname || !email || !phoneNumber || !password || !role) {
       return res.status(400).json({
         message: "All Details are Required",
@@ -25,6 +21,15 @@ const register = async (req, res) => {
         success: false,
       });
     }
+
+    let profilePhoto = "";
+    const file = req.file;
+    if (file) {
+      const fileUri = getDataUri(file);
+      const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+      profilePhoto = cloudResponse.secure_url;
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
     await User.create({
       fullname,
@@ -33,7 +38,7 @@ const register = async (req, res) => {
       password: hashedPassword,
       role,
       profile: {
-        profilePhoto: cloudResponse.secure_url,
+        profilePhoto,
       },
     });
     return res.status(200).json({
@@ -54,7 +59,7 @@ const login = async (req, res) => {
     if (!email || !password || !role) {
       return res.status(400).json({
         message: "All Details are Required",
-        success: true,
+        success: false,
       });
     }
     let user = await User.findOne({ email });
@@ -84,6 +89,7 @@ const login = async (req, res) => {
       expiresIn: "1d",
     });
     user = {
+      _id: user._id,
       userId: user._id,
       fullname: user.fullname,
       email: user.email,
@@ -95,7 +101,7 @@ const login = async (req, res) => {
       .status(200)
       .cookie("token", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
-        httpsOnly: true,
+        httpOnly: true,
         sameSite: "strict",
       })
       .json({
@@ -131,8 +137,11 @@ const updateProfile = async (req, res) => {
 
     // Cloudinary will be Used
     const file = req.file;
-    const fileUri = getDataUri(file);
-    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    let cloudResponse;
+    if (file) {
+      const fileUri = getDataUri(file);
+      cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    }
 
     let skillsArray;
     if (skills) {
@@ -157,11 +166,12 @@ const updateProfile = async (req, res) => {
     // Now the Resume of Applicant will be uploaded
     if (cloudResponse) {
       user.profile.resume = cloudResponse.secure_url;
-      user.profile.resumeOrignalName = file.OrignalName;
+      user.profile.resumeOrignalName = file.originalname;
     }
 
-    user.save();
+    await user.save();
     user = {
+      _id: user._id,
       userId: user._id,
       fullname: user.fullname,
       email: user.email,

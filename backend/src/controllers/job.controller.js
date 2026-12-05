@@ -96,9 +96,10 @@ const getJobById = async (req, res) => {
     const job = await Job.findById(jobId)
       .populate({
         path: "company",
-        path: "applications",
       })
-      .sort({ createdAt: -1 });
+      .populate({
+        path: "applications",
+      });
     if (!job) {
       return res.status(400).json({
         message: "Job Not Exists",

@@ -10,7 +10,7 @@ import { isAuthenticated } from "../middlewares/isAuthenticated.middleware.js";
 const companyRouter = express.Router();
 
 companyRouter.post("/register", isAuthenticated, registerCompany);
-companyRouter.post("/get", isAuthenticated, getCompany);
+companyRouter.get("/get", isAuthenticated, getCompany);
 companyRouter.get("/get/:id", isAuthenticated, getCompanyById);
 companyRouter.post("/update/:id", isAuthenticated, updateCompany);
 

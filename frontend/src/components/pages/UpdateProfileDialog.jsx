@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import {
   Dialog,
   DialogContent,
@@ -19,12 +20,14 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useSelector((store) => store.authSlice);
   const [input, setInput] = useState({
-    fullname: user?.fullname,
-    email: user?.email,
-    phoneNumber: user?.phoneNumber,
-    bio: user?.profile?.bio,
-    skills: user?.profile?.skills?.map((skill) => skill),
-    file: user?.profile?.resume,
+    fullname: user?.fullname || "",
+    email: user?.email || "",
+    phoneNumber: user?.phoneNumber || "",
+    bio: user?.profile?.bio || "",
+    skills: Array.isArray(user?.profile?.skills)
+      ? user.profile.skills.join(", ")
+      : user?.profile?.skills || "",
+    file: null,
   });
   const dispatch = useDispatch();
 
@@ -37,7 +40,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
     setInput({ ...input, file });
   };
 
-  const submitHandler = async () => {
+  const submitHandler = async (e) => {
     e.preventDefault();
     const formData = new FormData();
     formData.append("fullname", input.fullname);
@@ -67,7 +70,7 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
       }
     } catch (error) {
       console.log(error.message);
-      toast.error(error.response.data.message);
+      toast.error(error?.response?.data?.message || error.message);
     } finally {
       setLoading(false);
     }
@@ -77,22 +80,19 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
   return (
     <div>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          className="sm:max-w-[425px]"
-          onInteractOutside={() => setOpen(false)}
-        >
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Update Profile</DialogTitle>
           </DialogHeader>
           <form onSubmit={submitHandler}>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="name" className="text-right">
+                <Label htmlFor="fullname" className="text-right">
                   Name
                 </Label>
                 <Input
-                  id="name"
-                  name="name"
+                  id="fullname"
+                  name="fullname"
                   className="col-span-3"
                   value={input.fullname}
                   onChange={changeEventHandler}
@@ -111,12 +111,12 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                 />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="number" className="text-right">
+                <Label htmlFor="phoneNumber" className="text-right">
                   Number
                 </Label>
                 <Input
-                  id="number"
-                  name="number"
+                  id="phoneNumber"
+                  name="phoneNumber"
                   className="col-span-3"
                   value={input.phoneNumber}
                   onChange={changeEventHandler}
@@ -156,7 +156,6 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                   className="col-span-3"
                   type="file"
                   accept="application/pdf"
-                  value={input.file}
                   onChange={fileChangeHandler}
                 />
               </div>
