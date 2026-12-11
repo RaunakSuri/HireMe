@@ -12,10 +12,12 @@ import {
   REGISTER,
 } from "redux-persist";
 import storage from "redux-persist/es/storage";
+import companySlice from "./companySlice.js";
 
 const rootReducer = combineReducers({
   authSlice,
   jobSlice,
+  companySlice
 });
 
 const persistConfig = {
