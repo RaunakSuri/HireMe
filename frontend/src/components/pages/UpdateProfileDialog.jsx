@@ -78,107 +78,122 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
   };
 
   return (
-    <div>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Update Profile</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={submitHandler}>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="fullname" className="text-right">
-                  Name
-                </Label>
-                <Input
-                  id="fullname"
-                  name="fullname"
-                  className="col-span-3"
-                  value={input.fullname}
-                  onChange={changeEventHandler}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="email" className="text-right">
-                  Email
-                </Label>
-                <Input
-                  id="email"
-                  name="email"
-                  className="col-span-3"
-                  value={input.email}
-                  onChange={changeEventHandler}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="phoneNumber" className="text-right">
-                  Number
-                </Label>
-                <Input
-                  id="phoneNumber"
-                  name="phoneNumber"
-                  className="col-span-3"
-                  value={input.phoneNumber}
-                  onChange={changeEventHandler}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="bio" className="text-right">
-                  Bio
-                </Label>
-                <Input
-                  id="bio"
-                  name="bio"
-                  className="col-span-3"
-                  value={input.bio}
-                  onChange={changeEventHandler}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="skills" className="text-right">
-                  Skills
-                </Label>
-                <Input
-                  id="skills"
-                  name="skills"
-                  className="col-span-3"
-                  value={input.skills}
-                  onChange={changeEventHandler}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="file" className="text-right">
-                  Resume
-                </Label>
-                <Input
-                  id="file"
-                  name="file"
-                  className="col-span-3"
-                  type="file"
-                  accept="application/pdf"
-                  onChange={fileChangeHandler}
-                />
-              </div>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="sm:max-w-[460px] neo-card p-6">
+        <DialogHeader className="pb-3 border-b-2 border-[#0A0A0A]">
+          <span className="swiss-eyebrow text-[#EE344A]">Account</span>
+          <DialogTitle className="text-xl font-bold">
+            Update Profile
+          </DialogTitle>
+        </DialogHeader>
+        <form onSubmit={submitHandler}>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="fullname"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Name
+              </Label>
+              <Input
+                id="fullname"
+                name="fullname"
+                className="col-span-3 neo-input h-10"
+                value={input.fullname}
+                onChange={changeEventHandler}
+              />
             </div>
-            <DialogFooter>
-              {loading ? (
-                <Button className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer">
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin"></Loader2>{" "}
-                  Please Wait
-                </Button>
-              ) : (
-                <Button
-                  type="submit"
-                  className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer"
-                >
-                  Update
-                </Button>
-              )}
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-    </div>
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="email"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Email
+              </Label>
+              <Input
+                id="email"
+                name="email"
+                className="col-span-3 neo-input h-10"
+                value={input.email}
+                onChange={changeEventHandler}
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="phoneNumber"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Number
+              </Label>
+              <Input
+                id="phoneNumber"
+                name="phoneNumber"
+                className="col-span-3 neo-input h-10"
+                value={input.phoneNumber}
+                onChange={changeEventHandler}
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="bio"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Bio
+              </Label>
+              <Input
+                id="bio"
+                name="bio"
+                className="col-span-3 neo-input h-10"
+                value={input.bio}
+                onChange={changeEventHandler}
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="skills"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Skills
+              </Label>
+              <Input
+                id="skills"
+                name="skills"
+                className="col-span-3 neo-input h-10"
+                value={input.skills}
+                onChange={changeEventHandler}
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-3">
+              <Label
+                htmlFor="file"
+                className="text-right font-mono text-[11px] font-bold uppercase"
+              >
+                Resume
+              </Label>
+              <Input
+                id="file"
+                name="file"
+                className="col-span-3 neo-input h-10"
+                type="file"
+                accept="application/pdf"
+                onChange={fileChangeHandler}
+              />
+            </div>
+          </div>
+          <DialogFooter className="bg-transparent border-t-0 p-0 mx-0 mb-0">
+            {loading ? (
+              <Button className="neo-btn-black w-full h-11 text-xs" disabled>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please Wait
+              </Button>
+            ) : (
+              <Button type="submit" className="neo-btn-black w-full h-11 text-xs">
+                Update Profile
+              </Button>
+            )}
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
 

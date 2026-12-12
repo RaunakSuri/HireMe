@@ -40,33 +40,48 @@ const CompanyCreate = () => {
     }
   };
   return (
-    <div>
+    <div className="min-h-screen">
       <Navbar />
-      <div className="max-w-4xl mx-auto">
-        <div className="my-10">
-          <h1 className="font-bold text-2xl"> Your Company Name</h1>
-          <p className="text-gray-500">
-            What would you like to give your company name ? You can change this
-            later
-          </p>
-        </div>
+      <div className="max-w-3xl mx-auto px-6 py-12">
+        <div className="neo-card p-8">
+          <div className="pb-4 border-b-2 border-[#0A0A0A] mb-6">
+            <span className="swiss-eyebrow text-[#EE344A]">
+              Onboarding — Register Company
+            </span>
+            <h1 className="font-bold text-3xl mt-1">
+              Your Company Name<span className="text-[#EE344A]">.</span>
+            </h1>
+            <p className="text-sm text-[#525252] mt-2">
+              What would you like to name your company? You can update this
+              later.
+            </p>
+          </div>
 
-        <Label>Company Name</Label>
-        <Input
-          type="text"
-          className="my-2"
-          placeholder="Google, LeetCode etc"
-          onChange={(e) => setCompanyName(e.target.value)}
-        />
+          <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+            Company Name
+          </Label>
+          <Input
+            type="text"
+            className="neo-input h-11"
+            placeholder="Google, LeetCode etc."
+            onChange={(e) => setCompanyName(e.target.value)}
+          />
 
-        <div className="flex items-center gap-2 my-10">
-          <Button
-            variant="outline"
-            onClick={() => navigate("/admin/companies")}
-          >
-            Cancel
-          </Button>
-          <Button onClick={registerNewCompany}>Continue</Button>
+          <div className="flex items-center gap-3 mt-8">
+            <Button
+              variant="outline"
+              className="neo-btn-outline h-11 px-6 text-xs"
+              onClick={() => navigate("/admin/companies")}
+            >
+              Cancel
+            </Button>
+            <Button
+              className="neo-btn-black h-11 px-6 text-xs"
+              onClick={registerNewCompany}
+            >
+              Continue →
+            </Button>
+          </div>
         </div>
       </div>
     </div>

@@ -53,104 +53,128 @@ const PostJob = () => {
   };
 
   return (
-    <div>
+    <div className="min-h-screen">
       <Navbar />
-      <div className="flex items-center justify-center w-screen my-5">
-        <form
-          onSubmit={submitHandler}
-          className="p-8 max-w-4xl border border-gray-200 shadow-lg rounded-md"
-        >
-          <div className="grid grid-cols-2 gap-4">
+      <div className="max-w-3xl mx-auto px-6 py-10">
+        <form onSubmit={submitHandler} className="neo-card p-8">
+          <div className="pb-4 border-b-2 border-[#0A0A0A] mb-6">
+            <span className="swiss-eyebrow text-[#EE344A]">
+              Recruiter Console — Create
+            </span>
+            <h1 className="font-bold text-3xl mt-1">
+              Post New Job<span className="text-[#EE344A]">.</span>
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <Label>Title</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Title
+              </Label>
               <Input
                 type="text"
                 name="title"
                 value={input.title}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Description</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Description
+              </Label>
               <Input
                 type="text"
                 name="description"
                 value={input.description}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Requirements</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Requirements
+              </Label>
               <Input
                 type="text"
                 name="requirements"
                 placeholder="React, Node, MongoDB"
                 value={input.requirements}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Salary (LPA)</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Salary (LPA)
+              </Label>
               <Input
                 type="number"
                 name="salary"
                 value={input.salary}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Location</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Location
+              </Label>
               <Input
                 type="text"
                 name="location"
                 value={input.location}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Job Type</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Job Type
+              </Label>
               <Input
                 type="text"
                 name="jobType"
                 placeholder="Full Time / Remote"
                 value={input.jobType}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>Experience Level (Years)</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Experience Level (Years)
+              </Label>
               <Input
                 type="number"
                 name="experience"
                 value={input.experience}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             <div>
-              <Label>No of Positions</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                No of Positions
+              </Label>
               <Input
                 type="number"
                 name="position"
                 value={input.position}
                 onChange={changeEventHandler}
-                className="focus-visible:ring-offset-0 focus-visible:ring-0 my-1"
+                className="neo-input h-11"
               />
             </div>
             {companies.length > 0 && (
-              <div className="col-span-2">
-                <Label>Select a Company</Label>
+              <div className="sm:col-span-2">
+                <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                  Select a Company
+                </Label>
                 <select
                   name="companyId"
                   value={input.companyId}
                   onChange={changeEventHandler}
-                  className="w-full mt-1 h-10 rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="neo-input w-full h-11 px-3 text-sm"
                 >
                   <option value="">-- Select a Company --</option>
                   {companies.map((company) => (
@@ -163,16 +187,19 @@ const PostJob = () => {
             )}
           </div>
           {loading ? (
-            <Button className="w-full my-4" disabled>
+            <Button className="neo-btn-black w-full mt-6 h-11 text-xs" disabled>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
             </Button>
           ) : (
-            <Button type="submit" className="w-full my-4">
-              Post New Job
+            <Button
+              type="submit"
+              className="neo-btn-black w-full mt-6 h-11 text-xs"
+            >
+              Post New Job →
             </Button>
           )}
           {companies.length === 0 && (
-            <p className="text-xs text-red-600 font-bold text-center my-3">
+            <p className="font-mono text-xs text-[#EE344A] font-bold text-center mt-4">
               *Please register a company first before posting a job
             </p>
           )}

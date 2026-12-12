@@ -66,116 +66,147 @@ function Signup() {
   };
 
   return (
-    <>
-      <Navbar></Navbar>
-      <div className="flex items-center justify-center max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <Navbar />
+      <div className="flex items-center justify-center max-w-7xl mx-auto px-6 py-12">
         <form
           onSubmit={submitHandler}
-          className="w-1/2 border border-gray-200 rounded-md p-4 my-10"
+          className="w-full max-w-lg neo-card p-8"
         >
-          <h1 className="font-bold text-xl mb-5">Sign Up</h1>
-          <div className="my-5">
-            <Label className="mb-2">Full Name</Label>
+          <div className="pb-4 border-b-2 border-[#0A0A0A] mb-6">
+            <span className="swiss-eyebrow text-[#EE344A]">
+              Onboarding — New Account
+            </span>
+            <h1 className="font-bold text-3xl mt-1">
+              Sign Up<span className="text-[#EE344A]">.</span>
+            </h1>
+          </div>
+
+          <div className="my-4">
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Full Name
+            </Label>
             <Input
               type="text"
               placeholder="Rohit"
-              className="h-10"
+              className="neo-input h-11"
               value={input.fullname}
               name="fullname"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
-          <div className="my-5">
-            <Label className="mb-2">Email</Label>
+          <div className="my-4">
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Email
+            </Label>
             <Input
               type="email"
               placeholder="rohit@abc.com"
-              className="h-10"
+              className="neo-input h-11"
               value={input.email}
               name="email"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
-          <div className="my-5">
-            <Label className="mb-2">Mobile Number</Label>
+          <div className="my-4">
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Mobile Number
+            </Label>
             <Input
               type="text"
               placeholder="988XXXXXX"
-              className="h-10"
+              className="neo-input h-11"
               value={input.phoneNumber}
               name="phoneNumber"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
-          <div className="my-5">
-            <Label className="mb-2">Password</Label>
+          <div className="my-4">
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Password
+            </Label>
             <Input
               type="password"
-              placeholder="....."
-              className="h-10"
+              placeholder="••••••••"
+              className="neo-input h-11"
               value={input.password}
               name="password"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
-          <div className="flex items-center justify-between">
-            <RadioGroup>
-              <div className="flex items-center gap-3 mb-4">
-                <Input
-                  type="radio"
-                  name="role"
-                  value="student"
-                  className="cursor-pointer w-4 h-4"
-                  checked={input.role === "student"}
-                  onChange={changeEventHandler}
-                ></Input>
-                <Label htmlFor="student">Student</Label>
-              </div>
-              <div className="flex items-center gap-3 mb-4">
-                <Input
-                  type="radio"
-                  name="role"
-                  value="recruiter"
-                  className="cursor-pointer w-4 h-4"
-                  checked={input.role === "recruiter"}
-                  onChange={changeEventHandler}
-                ></Input>
-                <Label htmlFor="recruiter">Recruiter</Label>
-              </div>
-            </RadioGroup>
-            <div className="w-1/2">
-              <Label className="mb-1 ml-3">Profile Image</Label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end my-5">
+            <div>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Role
+              </Label>
+              <RadioGroup className="flex flex-row gap-4">
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="radio"
+                    name="role"
+                    value="student"
+                    id="signup-student"
+                    className="cursor-pointer w-4 h-4 accent-[#EE344A]"
+                    checked={input.role === "student"}
+                    onChange={changeEventHandler}
+                  />
+                  <Label htmlFor="signup-student" className="cursor-pointer font-medium">
+                    Student
+                  </Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="radio"
+                    name="role"
+                    value="recruiter"
+                    id="signup-recruiter"
+                    className="cursor-pointer w-4 h-4 accent-[#EE344A]"
+                    checked={input.role === "recruiter"}
+                    onChange={changeEventHandler}
+                  />
+                  <Label htmlFor="signup-recruiter" className="cursor-pointer font-medium">
+                    Recruiter
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
+            <div>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Profile Image
+              </Label>
               <Input
                 accept="image/*"
                 type="file"
-                className="cursor-pointer mb-3"
+                className="neo-input h-10 cursor-pointer"
                 onChange={changeFileHandler}
-              ></Input>
+              />
             </div>
           </div>
           {loading ? (
-            <Button className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin"></Loader2> Please
-              Wait
+            <Button className="neo-btn-black w-full my-4 h-11 text-xs" disabled>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please Wait
             </Button>
           ) : (
             <Button
               type="submit"
-              className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer"
+              className="neo-btn-black w-full my-4 h-11 text-xs"
             >
-              Sign Up
+              Create Account →
             </Button>
           )}
 
-          <span className="text-sm">
-            Already have an account ?{" "}
-            <Link to="/login" className="text-blue-900">
+          <span className="text-sm text-[#525252]">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-bold text-[#EE344A] hover:underline"
+            >
               Login
             </Link>
           </span>
         </form>
       </div>
-    </>
+    </div>
   );
 }
 export default Signup;

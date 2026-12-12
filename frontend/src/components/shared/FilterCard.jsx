@@ -18,6 +18,7 @@ const filterData = [
     array: ["0-40k", "41k-1lakh", "1lakh-5lakh"],
   },
 ];
+
 const FilterCard = () => {
   const [selectedValue, setSelectedValue] = useState("");
   const dispatch = useDispatch();
@@ -31,19 +32,52 @@ const FilterCard = () => {
   }, [selectedValue, dispatch]);
 
   return (
-    <div className="w-full bg-white p-3 rounded-md">
-      <h1 className="font-bold text-lg">Filter Jobs</h1>
-      <hr className="mt-3 mb-3" />
-      <RadioGroup value={selectedValue} onValueChange={changeHandler}>
+    <div className="w-full neo-card p-5">
+      <div className="flex items-center justify-between pb-3 border-b-2 border-[#0A0A0A]">
+        <h1 className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[#0A0A0A]">
+          Filter Jobs
+        </h1>
+        {selectedValue && (
+          <button
+            type="button"
+            onClick={() => setSelectedValue("")}
+            className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#EE344A] hover:underline cursor-pointer"
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
+      <RadioGroup
+        value={selectedValue}
+        onValueChange={changeHandler}
+        className="mt-4 gap-5"
+      >
         {filterData.map((data, index) => (
-          <div key={index}>
-            <h1 className="font-bold text-lg">{data.filterType}</h1>
+          <div
+            key={index}
+            className={
+              index !== 0 ? "pt-4 border-t border-[#0A0A0A]" : undefined
+            }
+          >
+            <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#525252] mb-3">
+              {data.filterType}
+            </h2>
             {data.array.map((item, idx) => {
               const itemId = `id${index}-${idx}`;
               return (
-                <div key={itemId} className="flex items-center space-x-2 my-2">
-                  <RadioGroupItem value={item} id={itemId} />
-                  <Label htmlFor={itemId}>{item}</Label>
+                <div key={itemId} className="flex items-center space-x-2.5 my-2">
+                  <RadioGroupItem
+                    value={item}
+                    id={itemId}
+                    className="border-2 border-[#0A0A0A] data-checked:bg-[#EE344A] data-checked:border-[#0A0A0A]"
+                  />
+                  <Label
+                    htmlFor={itemId}
+                    className="text-sm font-medium text-[#0A0A0A] cursor-pointer"
+                  >
+                    {item}
+                  </Label>
                 </div>
               );
             })}

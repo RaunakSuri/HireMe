@@ -61,85 +61,107 @@ function Login() {
   };
 
   return (
-    <>
-      <Navbar></Navbar>
-      <div className="flex items-center justify-center max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <Navbar />
+      <div className="flex items-center justify-center max-w-7xl mx-auto px-6 py-14">
         <form
-          action=""
-          className="w-1/2 border border-gray-200 rounded-md p-4 my-10"
+          className="w-full max-w-lg neo-card p-8"
           onSubmit={submitHandler}
         >
-          <h1 className="font-bold text-xl mb-5">Login</h1>
+          <div className="pb-4 border-b-2 border-[#0A0A0A] mb-6">
+            <span className="swiss-eyebrow text-[#EE344A]">
+              Authentication — Sign In
+            </span>
+            <h1 className="font-bold text-3xl mt-1">
+              Login<span className="text-[#EE344A]">.</span>
+            </h1>
+          </div>
+
           <div className="my-5">
-            <Label className="mb-2">Email</Label>
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Email
+            </Label>
             <Input
               type="email"
               placeholder="rohit@abc.com"
-              className="h-10"
+              className="neo-input h-11"
               value={input.email}
               name="email"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
           <div className="my-5">
-            <Label className="mb-2">Password</Label>
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Password
+            </Label>
             <Input
               type="password"
-              placeholder="....."
-              className="h-10"
+              placeholder="••••••••"
+              className="neo-input h-11"
               value={input.password}
               name="password"
               onChange={changeEventHandler}
-            ></Input>
+            />
           </div>
-          <div className="flex items-center justify-between">
-            <RadioGroup defaultValue="student">
-              <div className="flex items-center gap-3 mb-4">
+          <div className="my-5">
+            <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+              Account Role
+            </Label>
+            <RadioGroup defaultValue="student" className="flex flex-row gap-6">
+              <div className="flex items-center gap-2.5">
                 <Input
                   type="radio"
                   name="role"
                   value="student"
-                  className="cursor-pointer w-4 h-4"
+                  id="login-student"
+                  className="cursor-pointer w-4 h-4 accent-[#EE344A]"
                   checked={input.role === "student"}
                   onChange={changeEventHandler}
-                ></Input>
-                <Label htmlFor="student">Student</Label>
+                />
+                <Label htmlFor="login-student" className="cursor-pointer font-medium">
+                  Student
+                </Label>
               </div>
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-2.5">
                 <Input
                   type="radio"
                   name="role"
                   value="recruiter"
-                  className="cursor-pointer w-4 h-4"
+                  id="login-recruiter"
+                  className="cursor-pointer w-4 h-4 accent-[#EE344A]"
                   checked={input.role === "recruiter"}
                   onChange={changeEventHandler}
-                ></Input>
-                <Label htmlFor="recruiter">Recruiter</Label>
+                />
+                <Label htmlFor="login-recruiter" className="cursor-pointer font-medium">
+                  Recruiter
+                </Label>
               </div>
             </RadioGroup>
           </div>
           {loading ? (
-            <Button className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin"></Loader2> Please
-              Wait
+            <Button className="neo-btn-black w-full my-5 h-11 text-xs" disabled>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please Wait
             </Button>
           ) : (
             <Button
               type="submit"
-              className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer"
+              className="neo-btn-black w-full my-5 h-11 text-xs"
             >
-              Login
+              Login →
             </Button>
           )}
-          <span className="text-sm">
-            Don't have an account ?{" "}
-            <Link to="/signup" className="text-blue-900">
+          <span className="text-sm text-[#525252]">
+            Don&apos;t have an account?{" "}
+            <Link
+              to="/signup"
+              className="font-bold text-[#EE344A] hover:underline"
+            >
               Sign Up
             </Link>
           </span>
         </form>
       </div>
-    </>
+    </div>
   );
 }
 export default Login;

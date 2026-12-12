@@ -80,80 +80,99 @@ const CompanySetup = () => {
       });
     }
   }, [singleCompany]);
+
   return (
-    <div>
+    <div className="min-h-screen">
       <Navbar />
-      <div className="max-w-xl mx-auto my-10">
-        <form onSubmit={submitHandler}>
-          <div className="flex items-center gap-5 p-8">
+      <div className="max-w-2xl mx-auto px-6 py-10">
+        <form onSubmit={submitHandler} className="neo-card p-8">
+          <div className="flex items-center gap-4 pb-5 border-b-2 border-[#0A0A0A] mb-6">
             <Button
               type="button"
               variant="outline"
-              className="flex items-center gap-2 text-gray-500 font-semibold"
+              className="neo-btn-outline h-10 px-3 text-xs"
               onClick={() => navigate("/admin/companies")}
             >
-              <ArrowLeft />
-              <span>Back</span>
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Back
             </Button>
-            <h1 className="font-bold text-xl">Company Setup</h1>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Company Name</Label>
+              <span className="swiss-eyebrow text-[#EE344A]">
+                Configuration
+              </span>
+              <h1 className="font-bold text-2xl">Company Setup</h1>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Company Name
+              </Label>
               <Input
                 type="text"
                 name="name"
+                className="neo-input h-11"
                 value={input.name}
                 onChange={changeEventHandler}
               />
             </div>
             <div>
-              <Label>Description</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Description
+              </Label>
               <Input
                 type="text"
                 name="description"
+                className="neo-input h-11"
                 value={input.description}
                 onChange={changeEventHandler}
               />
             </div>
             <div>
-              <Label>Website</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Website
+              </Label>
               <Input
                 type="text"
                 name="website"
+                className="neo-input h-11"
                 value={input.website}
                 onChange={changeEventHandler}
               />
             </div>
             <div>
-              <Label>Location</Label>
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Location
+              </Label>
               <Input
                 type="text"
                 name="location"
+                className="neo-input h-11"
                 value={input.location}
                 onChange={changeEventHandler}
               />
             </div>
-            <div>
-              <Label>Logo</Label>
+            <div className="sm:col-span-2">
+              <Label className="swiss-eyebrow text-[#525252] mb-2 block">
+                Logo
+              </Label>
               <Input
                 type="file"
                 accept="image/*"
+                className="neo-input h-10 cursor-pointer"
                 onChange={changeFileHandler}
               />
             </div>
           </div>
+
           {loading ? (
-            <Button className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin"></Loader2> Please
-              Wait
+            <Button className="neo-btn-black w-full mt-6 h-11 text-xs" disabled>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please Wait
             </Button>
           ) : (
-            <Button
-              type="submit"
-              className="w-full my-4 bg-black rounded-md text-white h-10 cursor-pointer"
-            >
-              Update
+            <Button type="submit" className="neo-btn-black w-full mt-6 h-11 text-xs">
+              Update Company
             </Button>
           )}
         </form>
