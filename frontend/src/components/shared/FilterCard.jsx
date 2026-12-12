@@ -23,11 +23,11 @@ const FilterCard = () => {
       <hr className="mt-3 mb-3" />
       <RadioGroup>
         {filterData.map((data, index) => (
-          <div>
+          <div key={index}>
             <h1 className="font-bold text-lg">{data.filterType}</h1>
-            {data.array.map((item, index) => {
+            {data.array.map((item, idx) => {
               return (
-                <div className="flex items-center space-x-2 my-2">
+                <div key={idx} className="flex items-center space-x-2 my-2">
                   <RadioGroupItem className="" value={item} />
                   <Label>{item}</Label>
                 </div>

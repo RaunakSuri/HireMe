@@ -6,7 +6,8 @@ import Jobs from "./components/pages/Jobs";
 import Browse from "./components/pages/Browse";
 import Profile from "./components/pages/Profile";
 import JobDescription from "./components/pages/JobDescription";
-import Companies from "./components/admin/companies";
+import Companies from "./components/admin/Companies";
+import CompanyCreate from "./components/admin/CompanyCreate";
 import CompanySetup from "./components/admin/CompanySetup";
 
 function App() {
@@ -33,7 +34,7 @@ function App() {
             element={<CompanyCreate />}
           ></Route>
           <Route
-            path="/admin/companies/:id}"
+            path="/admin/companies/:id"
             element={<CompanySetup />}
           ></Route>
         </Routes>

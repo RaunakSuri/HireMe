@@ -1,14 +1,19 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import Navbar from "../shared/Navbar";
 import { Button } from "../ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { useNavigate, useParams } from "react-router-dom";
 import { COMPANY_API_END_POINT } from "@/utils/constant";
 import { useSelector } from "react-redux";
+import { toast } from "../ui/toast";
+import useGetCompanyById from "../hooks/useGetCompanyById";
 
 const CompanySetup = () => {
+  const params = useParams();
+  useGetCompanyById(params.id);
   const [input, setInput] = useState({
     name: "",
     description: "",
@@ -17,9 +22,8 @@ const CompanySetup = () => {
     file: null,
   });
   const navigate = useNavigate();
-  const { singleCompany } = useSelector((store) => store.company);
+  const { singleCompany } = useSelector((store) => store.companySlice);
   const [loading, setLoading] = useState(false);
-  const params = useParams();
 
   const changeEventHandler = (e) => {
     setInput({ ...input, [e.target.name]: e.target.value });
@@ -27,7 +31,7 @@ const CompanySetup = () => {
 
   const changeFileHandler = (e) => {
     const file = e.target.files?.[0];
-    setInput(...input, file);
+    setInput({ ...input, file });
   };
 
   const submitHandler = async (e) => {
@@ -43,12 +47,12 @@ const CompanySetup = () => {
 
     try {
       setLoading(true);
-      const res = await axios.put(
-        `${COMPANY_API_END_POINT}/update/${useParams.id}`,
+      const res = await axios.post(
+        `${COMPANY_API_END_POINT}/update/${params.id}`,
         formData,
         {
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "multipart/form-data",
           },
           withCredentials: true,
         },
@@ -59,21 +63,23 @@ const CompanySetup = () => {
       }
     } catch (error) {
       console.log(error);
-      toast.error(error.response.data.message);
+      toast.error(error?.response?.data?.message || error.message);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    setInput({
-      name: singleCompany.name || "",
-      description: singleCompany.description || "",
-      website: singleCompany.website || "",
-      location: singleCompany.location || "",
-      file: singleCompany.file || null,
-    });
-  });
+    if (singleCompany) {
+      setInput({
+        name: singleCompany.name || "",
+        description: singleCompany.description || "",
+        website: singleCompany.website || "",
+        location: singleCompany.location || "",
+        file: null,
+      });
+    }
+  }, [singleCompany]);
   return (
     <div>
       <Navbar />
@@ -81,6 +87,7 @@ const CompanySetup = () => {
         <form onSubmit={submitHandler}>
           <div className="flex items-center gap-5 p-8">
             <Button
+              type="button"
               variant="outline"
               className="flex items-center gap-2 text-gray-500 font-semibold"
               onClick={() => navigate("/admin/companies")}

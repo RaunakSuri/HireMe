@@ -1,4 +1,6 @@
 import { Company } from "../models/company.model.js";
+import cloudinary from "../db/cloudinary.js";
+import getDataUri from "../utils/datauri.js";
 
 const registerCompany = async (req, res) => {
   try {
@@ -88,8 +90,12 @@ const updateCompany = async (req, res) => {
     const file = req.file;
 
     // Cloudinary Will Be Used Here
-
     const updateData = { name, description, website, location };
+    if (file) {
+      const fileUri = getDataUri(file);
+      const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+      updateData.logo = cloudResponse.secure_url;
+    }
     const company = await Company.findByIdAndUpdate(req.params.id, updateData, {
       new: true,
     });

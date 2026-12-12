@@ -43,7 +43,7 @@ const Navbar = () => {
             {user && user.role === "recruiter" ? (
               <>
                 <li>
-                  <Link to="/home">Companies</Link>
+                  <Link to="/admin/companies">Companies</Link>
                 </li>
                 <li>
                   <Link to="/admin/jobs">Jobs</Link>
@@ -77,8 +77,8 @@ const Navbar = () => {
             </div>
           ) : (
             <Popover>
-              <PopoverTrigger asChild>
-                <Avatar className="cursor-pointer">
+              <PopoverTrigger className="cursor-pointer rounded-full">
+                <Avatar>
                   <AvatarImage
                     src={user?.profile?.profilePhoto}
                     alt="@shadcn"

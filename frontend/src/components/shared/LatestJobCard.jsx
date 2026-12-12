@@ -17,7 +17,7 @@ const LatestJobCard = ({ job }) => {
           className="text-blue-700 font-bold border border-gray-400"
           variant="ghost"
         >
-          {job?.poisition} Positions
+          {job?.position} Positions
         </Badge>
         <Badge
           className="text-[#F83002] font-bold border border-gray-400"

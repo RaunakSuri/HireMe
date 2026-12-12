@@ -6,7 +6,7 @@ import {
   updateCompany,
 } from "../controllers/company.controller.js";
 import { isAuthenticated } from "../middlewares/isAuthenticated.middleware.js";
-import singleUpload from "../middleware/multer.js";
+import { singleUpload } from "../middlewares/multer.js";
 
 const companyRouter = express.Router();
 companyRouter.post("/register", isAuthenticated, registerCompany);

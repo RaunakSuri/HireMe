@@ -10,7 +10,8 @@ app.use("/api/v1/company", companyRouter);
 app.use("/api/v1/job", jobRouter);
 app.use("/api/v1/application", applicationRouter);
 
-app.listen(process.env.PORT || 8000, () => {
-  connectDB();
-  console.log(`Sever Listening at ${process.env.PORT}`);
+connectDB().then(() => {
+  app.listen(process.env.PORT || 8000, () => {
+    console.log(`Server Listening at ${process.env.PORT || 8000}`);
+  });
 });
