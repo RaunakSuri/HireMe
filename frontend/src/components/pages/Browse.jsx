@@ -1,12 +1,21 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "../shared/Navbar";
 import Job from "../shared/Job";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import useGetAllJobs from "../hooks/useGetAllJobs";
+import { setSearchedQuery } from "@/redux/jobSlice";
 
 const Browse = () => {
   useGetAllJobs();
   const { allJobs } = useSelector((store) => store.jobSlice);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    return () => {
+      dispatch(setSearchedQuery(""));
+    };
+  }, [dispatch]);
+
   return (
     <div>
       <Navbar />

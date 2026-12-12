@@ -13,11 +13,13 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/es/storage";
 import companySlice from "./companySlice.js";
+import applicationSlice from "./applicationSlice.js";
 
 const rootReducer = combineReducers({
   authSlice,
   jobSlice,
-  companySlice
+  companySlice,
+  applicationSlice,
 });
 
 const persistConfig = {
